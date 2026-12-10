@@ -1,5 +1,6 @@
 #include "token_pruner.hpp"
 
+#include <algorithm>
 #include <cmath>
 
 namespace edge_vla {
