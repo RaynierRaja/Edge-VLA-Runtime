@@ -36,11 +36,11 @@ jobs:
           cmake --build build-arm64 -j
 
   macos-metal:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
-        run: brew install cmake googletest
+        run: brew install googletest
       - name: Configure & build (Metal enabled)
         run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DEDGE_VLA_ENABLE_METAL=ON
       - name: Compile
