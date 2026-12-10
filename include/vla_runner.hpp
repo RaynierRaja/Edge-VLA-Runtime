@@ -25,7 +25,7 @@ struct VlaPrediction {
 /// Configuration for the C++ inference engine.
 struct VlaRunnerConfig {
     std::filesystem::path model_path;
-    std::string prompt = "Describe road hazards and recommended ego control action.";
+    std::string prompt = "Identify foreground activity and smart-camera scene state.";
     float confidence_threshold = 0.60F;
     std::uint32_t threads = 4;
     bool enable_kv_reuse = true;

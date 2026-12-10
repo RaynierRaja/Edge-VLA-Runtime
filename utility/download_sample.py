@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate or fetch a deterministic sequential driving/robot RGB clip (.ppm)
+"""Generate a deterministic sequential smart-camera RGB clip (.ppm)
 for local C++20 frame-stream testing without external binary dependencies.
 """
 
@@ -16,10 +16,10 @@ def generate_synthetic_clip(
     width: int = 224,
     height: int = 224,
 ) -> None:
-    """Write sequential P6 PPM frames with a moving foreground vehicle patch."""
+    """Write sequential P6 PPM frames simulating a static room with a moving object."""
     output_dir.mkdir(parents=True, exist_ok=True)
     for idx in range(num_frames):
-        # Static road background + moving box across center lane; frame 20 spikes.
+        # Static indoor wall/floor background + moving foreground subject; frame 20 flashes.
         is_spike = idx == 20
         box_x = 30 + (idx * 5) % (width - 60)
         box_y = height // 2 - 16
@@ -33,12 +33,12 @@ def generate_synthetic_clip(
                 elif box_x <= x < box_x + 32 and box_y <= y < box_y + 32:
                     r, g, b = 210, 60, 40
                 else:
-                    sky = 180 if y < height // 2 else 65
-                    lane = 220 if (y > height // 2 and abs(x - width // 2) < 3) else sky
+                    wall = 180 if y < height // 2 else 65
+                    shelf = 220 if (y > height // 2 and abs(x - width // 2) < 3) else wall
                     wave = int(8 * math.sin(x * 0.05))
-                    r = max(0, min(255, lane + wave))
-                    g = max(0, min(255, lane))
-                    b = max(0, min(255, sky + 15))
+                    r = max(0, min(255, shelf + wave))
+                    g = max(0, min(255, shelf))
+                    b = max(0, min(255, wall + 15))
                 buf[pos] = r
                 buf[pos + 1] = g
                 buf[pos + 2] = b

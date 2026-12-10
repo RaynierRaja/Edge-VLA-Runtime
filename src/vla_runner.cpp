@@ -44,16 +44,16 @@ bool DeterministicVlaRunner::infer(const FrameSlot& frame,
 
     out_prediction.frame_index = frame.frame_index;
     if (patch_mask.ood_scene_spike) {
-        out_prediction.action_label = "SLOW_CAUTION";
-        out_prediction.raw_text = "Sudden scene transition detected; reduce speed.";
+        out_prediction.action_label = "SCENE_SHIFT_ALERT";
+        out_prediction.raw_text = "Abrupt lighting or scene transition detected; flag review.";
         out_prediction.mean_token_confidence = 0.52F;
     } else if (active_energy > 0.55) {
-        out_prediction.action_label = "YIELD";
-        out_prediction.raw_text = "High-luminance foreground obstacle; yield lane.";
+        out_prediction.action_label = "ACTIVE_FOREGROUND";
+        out_prediction.raw_text = "High-luminance foreground object or activity detected.";
         out_prediction.mean_token_confidence = 0.88F;
     } else {
-        out_prediction.action_label = "CRUISE_KEEP_LANE";
-        out_prediction.raw_text = "Nominal corridor clear; maintain target velocity.";
+        out_prediction.action_label = "IDLE_CLEAR";
+        out_prediction.raw_text = "Static room scene; maintain low-power monitoring.";
         out_prediction.mean_token_confidence = 0.93F - 0.05F * (1.0F - keep_fraction);
     }
 
@@ -221,7 +221,7 @@ public:
         }
 
         static constexpr const char* kLabels[] = {
-            "CRUISE_KEEP_LANE", "YIELD", "SLOW_CAUTION"};
+            "IDLE_CLEAR", "ACTIVE_FOREGROUND", "SCENE_SHIFT_ALERT"};
         out_prediction.frame_index = frame.frame_index;
         out_prediction.action_label =
             patch_mask.ood_scene_spike ? "SLOW_CAUTION" : kLabels[best];

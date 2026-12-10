@@ -35,17 +35,17 @@ flowchart LR
 
 ## Results
 
-Measured on **Apple M5 Max** (macOS, Metal GPU + ONNX Runtime `1.32.0` C++ SDK) across a 30-frame `224x224` sequential driving clip (`data/sample_clip`, `keyframe_interval=10`):
+Measured on **Apple M5 Max** (macOS, Metal GPU + ONNX Runtime `1.32.0` C++ SDK) across a 30-frame `224x224` sequential smart-camera clip (`data/sample_clip`, `keyframe_interval=10`):
 
 ![Metal GPU Patch Pruning Latency & Pareto Curve](docs/pareto_latency.png)
 
 | Metric | Budget (`budget_spec.json`) | FP32 Baseline (`thr=0.0`) | FP32 Metal-Pruned (`thr=0.05`) | INT8 Baseline (`thr=0.0`) | INT8 Metal-Pruned (`thr=0.05`) |
 |---|---:|---:|---:|---:|---:|
 | **ONNX Model Size (Enc + Head)** | — | `816 KB` | `816 KB` | `232 KB` (`-72%`) | `232 KB` (`-72%`) |
-| **P50 Frame Latency** | — | `6.319 ms` | `0.247 ms` (`25.6x`) | `4.339 ms` | `0.208 ms` (`20.9x`) |
-| **P99 Frame Latency (Keyframes)** | $\le$ `35.0 ms` | `8.385 ms` | `7.245 ms` | `4.907 ms` | `4.898 ms` |
+| **P50 Frame Latency** | — | `6.351 ms` | `0.241 ms` (`26.4x`) | `4.295 ms` | `0.211 ms` (`20.3x`) |
+| **P99 Frame Latency (Keyframes)** | $\le$ `35.0 ms` | `7.975 ms` | `7.206 ms` | `4.884 ms` | `5.532 ms` |
 | **Mean Pruned Patch Ratio** | — | `0.000` | `0.850` (`85.0%`) | `0.000` | `0.850` (`85.0%`) |
-| **Peak RSS Memory** | $\le$ `512.0 MB` | `45.16 MB` | `45.16 MB` | `45.11 MB` | `45.08 MB` |
+| **Peak RSS Memory** | $\le$ `512.0 MB` | `45.06 MB` | `45.02 MB` | `44.98 MB` | `45.19 MB` |
 | **Qualification Gate** | `PASS` | `PASS` | `PASS` | `PASS` | `PASS` |
 
 Full threshold sweeps (`0.0`, `0.02`, `0.05`, `0.10`, `0.20`) are exported to `benchmarks/fp32/pareto_ablation.csv` and `benchmarks/int8/pareto_ablation.csv`.

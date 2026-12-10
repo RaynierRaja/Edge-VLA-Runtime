@@ -75,9 +75,9 @@ TEST(CpuTokenPrunerTest, PrunesIdenticalFramesAndFlagsOodSpike) {
 
 TEST(QualificationGateTest, EnforcesLatencyAndAccuracyBudgets) {
     edge_vla::TelemetryCollector collector(4);
-    collector.record({0, 0.2, 2.0, 3.0, 5.2, 0.0F, 0.92F, 48.0, false, "CRUISE_KEEP_LANE"});
-    collector.record({1, 0.2, 0.5, 3.0, 3.7, 0.75F, 0.90F, 48.0, false, "CRUISE_KEEP_LANE"});
-    collector.record({2, 0.2, 3.0, 3.0, 6.2, 0.0F, 0.50F, 48.0, true, "SLOW_CAUTION"});
+    collector.record({0, 0.2, 2.0, 3.0, 5.2, 0.0F, 0.92F, 48.0, false, "IDLE_CLEAR"});
+    collector.record({1, 0.2, 0.5, 3.0, 3.7, 0.75F, 0.90F, 48.0, false, "IDLE_CLEAR"});
+    collector.record({2, 0.2, 3.0, 3.0, 6.2, 0.0F, 0.50F, 48.0, true, "SCENE_SHIFT_ALERT"});
 
     edge_vla::BudgetSpec strict_pass;
     strict_pass.max_p99_latency_ms = 10.0;
@@ -85,7 +85,7 @@ TEST(QualificationGateTest, EnforcesLatencyAndAccuracyBudgets) {
     strict_pass.min_accuracy_match = 1.0;
 
     const std::vector<std::string> golden = {
-        "CRUISE_KEEP_LANE", "CRUISE_KEEP_LANE", "SLOW_CAUTION"};
+        "IDLE_CLEAR", "IDLE_CLEAR", "SCENE_SHIFT_ALERT"};
 
     const auto pass_report =
         edge_vla::QualificationGate::evaluate(strict_pass, collector, golden);

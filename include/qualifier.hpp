@@ -17,7 +17,7 @@ struct BudgetSpec {
     float min_confidence_threshold = 0.60F;
 };
 
-/// Result of running the Waymo-style automated qualification gate.
+/// Result of running the automated qualification gate.
 struct QualificationReport {
     bool passed = false;
     TelemetrySummary summary;
