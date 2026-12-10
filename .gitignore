@@ -1,0 +1,14 @@
+build/
+build-arm64/
+.venv/
+.DS_Store
+*.o
+*.a
+*.air
+*.metallib
+telemetry_output.json
+qualification_report.json
+data/sample_clip/
+data/models/
+__pycache__/
+*.pyc

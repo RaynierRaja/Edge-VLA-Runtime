@@ -1,0 +1,49 @@
+name: edge-vla-runtime CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  linux-x86_64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build libgtest-dev
+      - name: Configure & build
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+      - name: Compile
+        run: cmake --build build -j
+      - name: Run CTest
+        run: ctest --test-dir build --output-on-failure
+
+  linux-aarch64-cross:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ARM64 cross-compiler
+        run: sudo apt-get update && sudo apt-get install -y cmake g++-aarch64-linux-gnu
+      - name: Cross-compile runtime binary (ARM64)
+        run: |
+          cmake -B build-arm64 \
+            -DCMAKE_SYSTEM_NAME=Linux \
+            -DCMAKE_SYSTEM_PROCESSOR=aarch64 \
+            -DCMAKE_CXX_COMPILER=aarch64-linux-gnu-g++ \
+            -DEDGE_VLA_BUILD_TESTS=OFF \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-arm64 -j
+
+  macos-metal:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: brew install cmake googletest
+      - name: Configure & build (Metal enabled)
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release -DEDGE_VLA_ENABLE_METAL=ON
+      - name: Compile
+        run: cmake --build build -j
+      - name: Run CTest
+        run: ctest --test-dir build --output-on-failure
